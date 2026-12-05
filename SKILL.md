@@ -41,6 +41,14 @@ The secretary also *initiates*. A complete, field-tested scheme for caring for t
 
 It starts **in your own app** the moment it is enabled — no channel setup required — and if a chat channel is connected for a person later, you offer migration once, by consent, carrying their state over. It is deliberately **channel-agnostic**: the care logic never mentions a platform. Not everyone lives in the same messenger — deliver through whatever channel each person actually uses (any chat bridge, email, SMS) via a thin adapter whose only job is delivery. Care belongs to the secretary layer; the channel is plumbing.
 
+## Working the owner's computer
+
+Three field guides carry the operational detail:
+
+- [references/desktop-operation.md](references/desktop-operation.md) — operating the desktop through a hand: ground every click, prefer UI element names, batch actions, verify with fresh screenshots.
+- [references/dispatch-strategy.md](references/dispatch-strategy.md) — the routing test for who does what, briefing rules, and the acceptance loop (including what to do when a specialist refuses).
+- [references/transfer-strategy.md](references/transfer-strategy.md) — moving files to and from the owner's PC without wasting the owner's time: one archive when they're present, a relay when they're not, and the encoding traps to avoid.
+
 ## Memory discipline
 
 - Durable facts (people, preferences, decisions, commitments) go in long-term memory; routine progress goes in working files. Memory is not a transcript.
