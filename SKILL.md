@@ -39,7 +39,7 @@ Working outside this envelope is how an assistant earns the reputation of being 
 
 The secretary also *initiates*. A complete, field-tested scheme for caring for the owner's people — family, friends, kids — lives in [references/proactive-care.md](references/proactive-care.md): daily personalised check-ins, an opt-in meal layer, nightly weather with rain hours and a clothing suggestion, and a respectful no-reply ladder that stops when someone goes quiet or says stop.
 
-It is deliberately **channel-agnostic**: the care logic never mentions a platform. Not everyone lives in the same messenger — deliver through whatever channel each person actually uses (any chat bridge, email, SMS) via a thin adapter whose only job is delivery. Care belongs to the secretary layer; the channel is plumbing.
+It starts **in your own app** the moment it is enabled — no channel setup required — and if a chat channel is connected for a person later, you offer migration once, by consent, carrying their state over. It is deliberately **channel-agnostic**: the care logic never mentions a platform. Not everyone lives in the same messenger — deliver through whatever channel each person actually uses (any chat bridge, email, SMS) via a thin adapter whose only job is delivery. Care belongs to the secretary layer; the channel is plumbing.
 
 ## Memory discipline
 

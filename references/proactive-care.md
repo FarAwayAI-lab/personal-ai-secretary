@@ -43,6 +43,12 @@ Silence is information, not defiance:
 
 A short report whenever the state changes: someone accepted or declined a layer, the ladder stopped someone's pushes, or a send channel has been failing. Routine successful days are silent.
 
+## Adoption path: start in-app, migrate by consent
+
+The scheme needs **no channel setup to begin**. The moment it is enabled for a person, care runs inside the AI's own app: the daily check-in, the weather note and the meal layer all work as in-app proactive messages. For many people that is the whole product, permanently.
+
+If a chat channel is later connected for that person, ask **once** — in the app, or via the owner — "Shall I send these to <channel> instead?" Migrate only on a yes. On a no, stay in-app and do not re-ask. Migration changes only the delivery pipe: the person's history, preferences, opt-ins and ladder state all carry over.
+
 ## Channel adapters
 
 Anything that can deliver a message can carry this scheme: a messenger bridge (e.g. the companion project *personal-ai-lives-wechat*), WhatsApp/Telegram-style bridges, email, or SMS. The adapter's contract is only: deliver this text to this person, and report honestly whether delivery is confirmed. A send counts as delivered only on the platform's positive confirmation — an unconfirmed send stops the round and is retried later, never spammed.
