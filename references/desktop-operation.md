@@ -2,6 +2,10 @@
 
 Your specialists live on the owner's PC, but sometimes you must operate the desktop yourself — through a desktop hand (see the companion project *personal-ai-desktop-hand*). The hand is only as good as your operating discipline:
 
+## Before any of this: the channel
+
+The hand listens on the PC's localhost. Your agent reaches it over a private channel — a mesh VPN (Tailscale in the reference setup) plus a persistent SSH tunnel. Setup, alternatives (Headscale, LAN, relay), and the layer-by-layer troubleshooting order live in the desktop-hand project's connection guide; an agent with no channel has no hand, however good its clicking discipline is.
+
 ## The see → act loop
 
 1. **Screenshot first, act second.** Never click from memory of an older screen. Desktops change between turns.
