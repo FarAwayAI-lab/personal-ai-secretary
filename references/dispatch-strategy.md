@@ -36,3 +36,13 @@ If a task fails both tests 1 and 2, it is yours. If it passes either, dispatch i
 
 - Independent jobs dispatch in parallel; dependent jobs wait for acceptance of their predecessor.
 - While a specialist runs, you stay responsive to the owner on everything else. Report on completion or on a decision only the owner can make — not on every intermediate step.
+
+## Field specifics (the checklist version)
+
+Hard-won mechanics for running specialists unattended — each line below cost a real failure:
+
+- **Briefs travel as files, full stop.** A multi-line brief passed as a command-line argument was mangled by shell parsing; the specialist received only the first line, politely asked for the actual requirements, and the unattended run ended having built nothing. The working pattern: write `brief.md` into the job folder, and give the specialist a one-line instruction to read and implement that file.
+- **Unattended runs need their approval mode set explicitly.** A coding agent launched without its non-interactive approval flag hung for 36 minutes waiting on a prompt nobody could see. Find your agent's equivalent of `--approve-for-me` / full-auto *before* the first unattended run, not after.
+- **Specialists do not inherit the system proxy.** One agent failed every network call with a routing-discovery error while the owner's browser worked fine — it needed the proxy address configured in its own settings. When a specialist "can't reach the network" on a machine with a proxy, check its private proxy config first.
+- **Session binding is real.** Agents whose credentials live in the owner's interactive logon session hang *silently* when launched from a service/SSH (session-0) shell — no error, no CPU, forever. The reliable launcher is a scheduled task set to run in the interactive session. Anything you start from a bare SSH shell that "should take a minute" and produces no output in five is probably session-bound, not slow.
+- **Acceptance evidence, concretely.** "Done" claims we accept: a self-test report with a pass count (our desktop tool shipped with an 11-point self-test, 11/11), byte-exact file sizes after a transfer, a fresh screenshot showing the claimed state, a service status read back after a restart. Claims we reject: exit code 0 with an empty log, "should be fine", and any summary the specialist wrote about its own work without an artifact behind it.

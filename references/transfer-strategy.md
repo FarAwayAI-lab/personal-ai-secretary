@@ -24,3 +24,12 @@ Through a proxied/tunnelled SSH connection, **the cost is per-connection setup, 
 ## Hygiene
 
 Transfers leave debris: partial archives, temp folders, receiver scripts. Clean them up in the same job that created them — the owner's disk is not your scratch space, and yesterday's half-extracted folder becomes tomorrow's "which copy is real?" bug.
+
+## Field specifics (measured)
+
+- **Inline arguments die around ~6 KB.** A base64 payload passed as a command argument failed above roughly 6 KB ("data too long" from the shell layer). Below that, one-liners are fine; above it, payloads travel as files or on stdin.
+- **Chunking works and is miserable.** Splitting a base64 stream into ≤4,000-byte chunks, each appended by its own remote command, moved a **257 KB archive in ~8 minutes** — one connection handshake per chunk, ~68 round trips. It is a working last resort and a terrible default. If you find yourself chunking, you have already chosen the wrong route; see the decision table.
+- **The relay, concretely.** Owner's VPS runs a plain static file server on a spare port. Push the archive up with one streamed copy (seconds — this pipe carries a nightly backup of similar size without complaint), then the PC downloads it with a single `Invoke-WebRequest`. Two connections total, regardless of archive size.
+- **The BOM, byte-exact.** A PowerShell script containing non-ASCII literals must start with the three bytes `EF BB BF`. Without them, PowerShell 5.1 decodes the file as the system ANSI codepage; the script still "runs", but every non-ASCII path is mojibake and file operations fail on paths that visibly look right in the editor. This cost a full evening once. (PowerShell 7 reads UTF-8 by default; know which one your `powershell` command is.)
+- **The archive trap, concretely.** A zip created on Linux with UTF-8 member names: `Expand-Archive` threw path errors on several members, and the bundled `tar.exe` extracted some files and failed others with "Invalid empty pathname", leaving a half-extracted folder with one mojibake filename. If a script must extract on Windows, transfer members under ASCII names and rename on arrival with a BOM-safe script; if the owner is present, skip all of this — hand them the archive.
+- **Verification is byte counts.** After any transfer, compare the far side's file count and byte sizes against the source list. In the incident above, the archive itself was intact at exactly 257,324 bytes on arrival — every failure was in extraction, which only the size/name comparison revealed.

@@ -23,3 +23,13 @@ The hand listens on the PC's localhost. Your agent reaches it over a private cha
 ## Safety shape
 
 Operate through an authenticated, localhost-only hand with a launch whitelist and a visible on-screen indicator the owner can stop — never through an unauthenticated always-on remote control. Block OS-level escape hatches in synthetic key input (e.g. Windows-key combos) if the owner so rules; their physical keyboard is unaffected.
+
+## Field specifics (measured, not theoretical)
+
+Numbers from a production deployment of exactly this setup — steal them as your starting defaults:
+
+- **Screenshot economics.** A full-resolution PNG still (2560×1440) is 2–6 MB and took **45–105 seconds** per round trip through the tunnel. A 1280px-wide JPEG at quality ~70 is **75–95 KB and 3.5–5 seconds**. That 20× difference is the difference between an agent that can iterate and one that gives up. Default to the small shot; go full-size only to read fine print.
+- **Grounding, worked example.** The grounding step returns coordinates on a 0–1000 grid. On a 2560×1440 screen the conversion is `px = x × 2.56`, `py = y × 1.44`. Eyeballed clicks on a downscaled screenshot were off by up to ~1.4× on the Y axis and missed repeatedly; grounded clicks landed first-try on small targets (taskbar pins, in-app buttons).
+- **One round trip, one batch.** A useful batch is `move → click → type → wait → screenshot` in a single call (~4–7 s total). One call per keystroke multiplies the tunnel latency by the key count.
+- **The empty-log tell.** If an action batch returns `ok=true` with an *empty* execution log, your payload shape is wrong (in our build, the action objects key on `type`; a different key is silently ignored and zero actions run). Treat empty-log success as failure and inspect your request before retrying.
+- **Hard walls, confirmed.** The hand cannot cross a UAC prompt or a lock screen, and it dies with the PC. Any workflow that assumes otherwise will strand itself at 3 a.m.
